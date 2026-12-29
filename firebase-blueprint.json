@@ -1,0 +1,236 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Authenticated user workstation profile and memory preferences.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "description": "Firebase Authentication user UID."
+        },
+        "email": {
+          "type": "string",
+          "format": "email",
+          "maxLength": 254,
+          "description": "Verified user email address."
+        },
+        "displayName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 120,
+          "description": "User display name."
+        },
+        "memoryEnabled": {
+          "type": "boolean",
+          "description": "Whether automatic system memory extraction and recall is enabled."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server creation timestamp."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server last update timestamp."
+        }
+      },
+      "required": ["uid", "email", "displayName", "memoryEnabled", "createdAt", "updatedAt"]
+    },
+    "MemoryRecord": {
+      "title": "MemoryRecord",
+      "description": "Persistent long-term memory extracted from normal conversation or added manually.",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "description": "Unique memory identifier."
+        },
+        "ownerId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "description": "Owner Firebase Auth UID."
+        },
+        "content": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 600,
+          "description": "Concise standalone remembered fact, preference, or conversational takeaway."
+        },
+        "category": {
+          "type": "string",
+          "enum": ["preference", "fact", "contact", "project", "instruction", "conversation"],
+          "description": "Memory classification category."
+        },
+        "importance": {
+          "type": "string",
+          "enum": ["high", "normal"],
+          "description": "Priority weighting during prompt recall."
+        },
+        "source": {
+          "type": "string",
+          "enum": ["auto", "manual", "voice", "chat", "screen"],
+          "description": "Origin channel of the memory."
+        },
+        "conversationId": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]*$",
+          "description": "Optional originating conversation ID."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server creation timestamp."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server update timestamp."
+        }
+      },
+      "required": ["id", "ownerId", "content", "category", "importance", "source", "createdAt", "updatedAt"]
+    },
+    "ConversationRecord": {
+      "title": "ConversationRecord",
+      "description": "Normal chat or live voice conversation episode with rolling summary and topics.",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "description": "Conversation identifier."
+        },
+        "ownerId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "description": "Owner Firebase Auth UID."
+        },
+        "title": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 200,
+          "description": "Conversation title."
+        },
+        "personaId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 64,
+          "description": "Active AI persona identifier."
+        },
+        "channel": {
+          "type": "string",
+          "enum": ["chat", "voice"],
+          "description": "Conversation modality."
+        },
+        "summary": {
+          "type": "string",
+          "maxLength": 1000,
+          "description": "System-distilled summary of the conversation for cross-session recall."
+        },
+        "topics": {
+          "type": "array",
+          "description": "Up to 8 concise topic labels for the conversation."
+        },
+        "messageCount": {
+          "type": "number",
+          "description": "Total number of messages in the conversation."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server creation timestamp."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server last update timestamp."
+        }
+      },
+      "required": ["id", "ownerId", "title", "personaId", "channel", "summary", "topics", "messageCount", "createdAt", "updatedAt"]
+    },
+    "ConversationMessageRecord": {
+      "title": "ConversationMessageRecord",
+      "description": "Individual user or assistant turn belonging to a conversation.",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "description": "Message identifier."
+        },
+        "ownerId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "description": "Owner Firebase Auth UID."
+        },
+        "conversationId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "description": "Parent conversation identifier."
+        },
+        "role": {
+          "type": "string",
+          "enum": ["user", "model"],
+          "description": "Speaker role."
+        },
+        "text": {
+          "type": "string",
+          "maxLength": 20000,
+          "description": "Message text content."
+        },
+        "modelUsed": {
+          "type": "string",
+          "maxLength": 100,
+          "description": "Model identifier used to produce the response."
+        },
+        "clientTimestamp": {
+          "type": "number",
+          "description": "Client chronological epoch milliseconds."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server creation timestamp."
+        }
+      },
+      "required": ["id", "ownerId", "conversationId", "role", "text", "clientTimestamp", "createdAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "Private user profile and global memory toggle for an authenticated operator."
+    },
+    "/users/{userId}/memories/{memoryId}": {
+      "schema": { "$ref": "#/entities/MemoryRecord" },
+      "description": "Long-term memories remembered across normal chat and voice conversations."
+    },
+    "/users/{userId}/conversations/{conversationId}": {
+      "schema": { "$ref": "#/entities/ConversationRecord" },
+      "description": "Persistent conversation sessions and distilled episode summaries."
+    },
+    "/users/{userId}/conversations/{conversationId}/messages/{messageId}": {
+      "schema": { "$ref": "#/entities/ConversationMessageRecord" },
+      "description": "Ordered message turns within a conversation."
+    }
+  }
+}

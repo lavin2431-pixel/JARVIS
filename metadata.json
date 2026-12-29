@@ -1,0 +1,13 @@
+{
+  "name": "J.A.R.V.I.S. Mark VII - Stark AI Protocol",
+  "description": "Futuristic Stark Industries J.A.R.V.I.S. neural interface powered by Gemini with Live real-time voice, custom personas, audio pitch modulation, task protocol management, and creative brainstorming.",
+  "requestFramePermissions": [
+    "camera",
+    "microphone",
+    "display-capture"
+  ],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}
+
